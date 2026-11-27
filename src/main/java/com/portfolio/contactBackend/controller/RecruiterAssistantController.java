@@ -1,9 +1,9 @@
 
 package com.portfolio.contactBackend.controller;
 
-import com.example.service.OpenRouterService;
-import com.example.dto.ChatRequest;
-import com.example.dto.ChatResponse;
+import com.portfolio.contactBackend.service.OpenRouterService;
+import com.portfolio.contactBackend.dto.ChatRequest;
+import com.portfolio.contactBackend.dto.ChatResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:5173","https://site--portfolio-backend--hsftvgxq27sq.code.run")
+@CrossOrigin(origins = "https://site--portfolio-backend--hsftvgxq27sq.code.run")
 public class RecruiterAssistantController {
 
     @Autowired
