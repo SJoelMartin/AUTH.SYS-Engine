@@ -1,20 +1,16 @@
+
 package com.portfolio.contactBackend.controller;
 
-import java.io.IOException;
-import java.util.Map;
+import com.example.service.OpenRouterService;
+import com.example.dto.ChatRequest;
+import com.example.dto.ChatResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
-import com.portfolio.contactBackend.dto.ChatRequest;
-import com.portfolio.contactBackend.dto.ChatResponse;
-import com.portfolio.contactBackend.service.GeminiService;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
@@ -22,19 +18,22 @@ import com.portfolio.contactBackend.service.GeminiService;
 public class RecruiterAssistantController {
 
     @Autowired
-    private GeminiService geminiService;
-    
+    private OpenRouterService openRouterService;
+
     @PostMapping("/recruiter-assistant")
     public ResponseEntity<?> ask(@RequestBody ChatRequest request) {
         try {
-            String response = geminiService.askGemini(request.getMessage());
-            return ResponseEntity.ok(new ChatResponse(response));
-
-        } catch(Exception e) {
+            String response =
+                    openRouterService.ask(request.getMessage());
+            return ResponseEntity.ok(
+                    new ChatResponse(response)
+            );
+        } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+            return ResponseEntity
+                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of(
-                        "error", e.getMessage()
+                        "error", "Failed to generate response"
                     ));
         }
     }
