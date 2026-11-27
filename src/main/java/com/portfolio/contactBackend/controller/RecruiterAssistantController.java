@@ -14,7 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "http://localhost:5173","https://portfolio-mu-liart-48.vercel.app/")
 public class RecruiterAssistantController {
 
     @Autowired
